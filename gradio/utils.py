@@ -305,6 +305,7 @@ class CharLevelDecoder(PreTrainedModel):
 
         return output
 
+    @torch.no_grad()
     def generate(self,
                  encoded_patch: torch.Tensor,   # [hidden_size]
                  tokens: torch.Tensor): # [1]
@@ -379,7 +380,8 @@ class NotaGenLMHeadModel(PreTrainedModel):
         patches = patches[masks == 1]        
 
         return self.char_level_decoder(encoded_patches, patches)
-        
+
+    @torch.no_grad()
     def generate(self,
                  patches: torch.Tensor,
                  top_k=0,
