@@ -289,7 +289,7 @@ def inference_patch(period, composer, instrumentation):
                     input_patches = torch.tensor([input_patches], device=device)
                     input_patches = input_patches.reshape(1, -1)
 
-                    context_tunebody_byte_list = list(''.join(context_tunebody_lines[-cut_index:]))
+                    context_tunebody_byte_list = list(''.join(context_tunebody_liness[-cut_index:]))
 
             if not failure_flag:
                 abc_text = ''.join(byte_list)
